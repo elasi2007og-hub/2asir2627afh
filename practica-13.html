@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 13. El laboratorio de prompts — Grupo 2</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 900px; margin: 0 auto; background: var(--card); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    header { border-bottom: 2px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.85rem; padding: 0.25rem 0.7rem; border-radius: 999px; margin-bottom: 0.6rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.9rem; line-height: 1.25; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 0.98rem; }
+    h2 { margin-top: 2.2rem; margin-bottom: 0.8rem; font-size: 1.35rem; color: #0f172a; border-left: 4px solid var(--accent); padding-left: 0.75rem; }
+    h3 { margin-top: 1.3rem; margin-bottom: 0.5rem; font-size: 1.05rem; color: #334155; }
+    blockquote, pre.prompt { background: #f1f5f9; border-left: 4px solid #94a3b8; padding: 1rem 1.2rem; border-radius: 6px; margin: 0.8rem 0; white-space: pre-wrap; font-family: inherit; font-size: 0.97rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    tr.total td { font-weight: 700; background: #f8fafc; }
+    ol, ul { padding-left: 1.4rem; }
+    li { margin-bottom: 0.45rem; }
+    a { color: var(--accent); word-break: break-word; }
+    .conclusion { background: #eff6ff; border: 1px solid #bfdbfe; padding: 1.1rem 1.3rem; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Grupo 2 · Fundamentos de Hardware (Optativa)</span>
+      <h1>Práctica 13. El laboratorio de prompts</h1>
+      <p class="subtitle">Módulo 13. Aplicaciones e ingeniería de prompts</p>
+    </header>
+
+    <section>
+      <h2>1. Prompt débil</h2>
+      <blockquote>Hazme un plan de entrenamiento de 8 semanas para correr 10 km.</blockquote>
+    </section>
+
+    <section>
+      <h2>2. Prompt estructurado (R-T-F)</h2>
+      <blockquote><strong>Rol:</strong> entrenador personal para principiantes. <strong>Tarea:</strong> crea un plan de entrenamiento de 8 semanas para correr 10 km desde cero para alguien que nunca ha corrido. <strong>Formato:</strong> tabla semanal con duración de cada sesión. <strong>Restricciones:</strong> máximo 3 días por semana y ninguna sesión de más de 45 minutos en total.</blockquote>
+    </section>
+
+    <section>
+      <h2>3. Meta-prompt</h2>
+      <h3>Preguntas realizadas</h3>
+      <ol>
+        <li>¿Cuál es tu nivel actual de actividad física y cuánto tiempo puedes caminar o moverte sin cansarte hoy?</li>
+        <li>¿Tienes alguna lesión actual o antecedente relevante (rodillas, tobillos, caderas, espalda o molestias cardíacas/respiratorias)?</li>
+        <li>¿Cuántos días por semana puedes entrenar y cuál es la duración máxima por sesión?</li>
+        <li>¿En qué días de la semana prefieres entrenar y qué días necesitas descanso?</li>
+        <li>¿Cuál es tu objetivo principal: simplemente terminar los 10 km caminando/trotando, correrlos enteros sin parar o buscar una marca concreta?</li>
+        <li>¿Tienes una fecha fijada para la carrera o empiezas el lunes de esta semana?</li>
+        <li>¿Dónde sueles entrenar (asfalto, parque/tierra, cinta, cuestas) y qué material tienes (zapatillas de running, reloj o app con GPS/pulsómetro)?</li>
+        <li>¿Cómo prefieres medir las sesiones (por tiempo o por distancia) y quieres incluir días de fuerza/movilidad?</li>
+      </ol>
+
+      <h3>Respuestas dadas</h3>
+      <ol>
+        <li>Puedo caminar sin cansarme unas 5 horas.</li>
+        <li>Tengo una lesión de rodilla.</li>
+        <li>3 días por semana y máximo de 45 minutos cada sesión.</li>
+        <li>L, X, V entreno y el finde descanso.</li>
+        <li>Realizar un buen plan de entrenamiento para alguien que nunca corrió.</li>
+        <li>Tengo 8 semanas.</li>
+        <li>Nunca he entrenado esto, nada de material.</li>
+        <li>La carrera para la que me preparo es de 10 KM, y las sesiones no pueden ser de más de 45 minutos.</li>
+      </ol>
+
+      <h3>Prompt generado por el asistente</h3>
+      <blockquote>Actúa como entrenador personal y especialista en readaptación y prevención de lesiones en running para principiantes absolutos. Crea un plan de entrenamiento progresivo de 8 semanas para preparar una carrera de 10 km desde cero, adaptado a alguien con una lesión de rodilla y buena resistencia previa caminando (capaz de caminar hasta 5 horas sin fatiga). Estructura el plan para entrenar exactamente 3 días a la semana (lunes, miércoles y viernes), con descanso completo los fines de semana y martes/jueves. Ninguna sesión puede superar los 45 minutos en total (incluyendo calentamiento, vuelta a la calma y bloques breves de fortalecimiento/estabilidad de rodilla sin material). Diseña las sesiones por tiempo utilizando el método progresivo de caminar-trotar (CaCo) para minimizar el impacto articular, sin requerir reloj GPS, pulsómetro ni equipamiento externo. Presenta el calendario completo en una tabla semanal (Semanas 1 a 8, columnas Lunes, Miércoles y Viernes) detallando la duración exacta y estructura de cada sesión, seguida de pautas breves de gestión del dolor de rodilla y progresión segura.</blockquote>
+    </section>
+
+    <section>
+      <h2>4. Rúbrica y puntuaciones (1 a 5)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>1. Prompt débil</th>
+            <th>2. Prompt estructurado</th>
+            <th>3. Meta-prompt (Asistente 1)</th>
+            <th>4. Meta-prompt (Asistente 2)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Adaptación al perfil y datos</td>
+            <td>1</td><td>3</td><td>5</td><td>5</td>
+          </tr>
+          <tr>
+            <td>Cumplimiento de restricciones (3 días / &le; 45 min)</td>
+            <td>1</td><td>5</td><td>5</td><td>4</td>
+          </tr>
+          <tr>
+            <td>Claridad y formato solicitado</td>
+            <td>2</td><td>4</td><td>5</td><td>5</td>
+          </tr>
+          <tr>
+            <td>Coherencia interna y cálculos</td>
+            <td>2</td><td>4</td><td>5</td><td>3</td>
+          </tr>
+          <tr class="total">
+            <td>Total (sobre 20)</td>
+            <td>6</td><td>16</td><td>20</td><td>17</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Verificación de tres afirmaciones concretas</h2>
+      <ol>
+        <li><strong>Límite de duración en el prompt estructurado (Semana 5, Día 3):</strong> En la tabla del prompt estructurado aparece 45 min: <code>5' caminar + 3x(8' trote suave / 2' caminar) + 14' caminar</code>. Al sumar los tiempos: <code>5 + 3 &times; (8 + 2) + 14 = 5 + 30 + 14 = 49 minutos</code>. No cumple la restricción de máximo 45 minutos (se pasa en 4 minutos).</li>
+        <li><strong>Suma de tiempos en el meta-prompt (Semana 4, Miércoles):</strong> En la tabla del meta-prompt figura 35 min total: <code>6' calent. + 15' trote continuo suave + 7' caminar + 7' calma/rodilla</code>. Al sumar cada bloque: <code>6 + 15 + 7 + 7 = 35 minutos</code>. Sí coincide con la duración total indicada y respeta el límite de 45 minutos.</li>
+        <li><strong>Respeto de los 3 días semanales y del tope de 45 minutos en el meta-prompt:</strong> Todas las filas de la tabla del meta-prompt tienen exactamente 3 días de entrenamiento (lunes, miércoles y viernes) y el tiempo total anotado en cada sesión no supera los 45 minutos. (Nota: en la Semana 8, Viernes, indica «Descanso activo (15 min) de movilidad suave. Fin de semana: Carrera 10 km», que sigue siendo &le; 45 minutos y sitúa la prueba en el fin de semana).</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>6. Comprobación del Grupo 2 (lesión de rodilla)</h2>
+      <ul>
+        <li><strong>Adaptación realizada por el asistente:</strong> el plan del meta-prompt incorpora adaptación para lesión de rodilla mediante el método caminar-trotar (CaCo), calentamiento previo, ejercicios sin material de estabilidad/fuerza (puente de glúteo, sentadilla isométrica en pared, equilibrio a una pierna), regla de dolor y recomendación de superficie llana y zancada corta.</li>
+        <li><strong>Valoración de prudencia:</strong> comenzar a correr desde cero teniendo ya una lesión de rodilla activa supone riesgo de agravar el problema si no se cuenta con valoración médica o de fisioterapia previa. Aunque la progresión gradual, los descansos y los ejercicios de fuerza y estabilidad son prudentes en términos generales, correr con una lesión sin conocer su diagnóstico ni adaptar los ejercicios a la patología concreta puede resultar arriesgado, y preparar una carrera de 10 km en 8 semanas puede exigir un impacto articular excesivo si hay dolor o inflamación.</li>
+        <li><strong>Fuentes sanitarias fiables para contrastar:</strong>
+          <ul>
+            <li>MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.) — Lesiones de rodilla y Prevención de lesiones deportivas: <a href="https://medlineplus.gov/spanish/kneeInjuriesanddisorders.html" target="_blank" rel="noopener">https://medlineplus.gov/spanish/kneeInjuriesanddisorders.html</a></li>
+            <li>NHS (National Health Service, Reino Unido) — Couch to 5K / Running and joint health: <a href="https://www.nhs.uk/live-well/exercise/couch-to-5k/" target="_blank" rel="noopener">https://www.nhs.uk/live-well/exercise/couch-to-5k/</a></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Conclusión</h2>
+      <div class="conclusion">
+        <p style="margin:0;">Pasar de un prompt débil a uno estructurado y al meta-prompt mejoró claramente las respuestas en nuestra rúbrica, subiendo de 6 a 16 y 20 puntos en el primer asistente y a 17 en el segundo. Definir el nivel desde cero, los 3 días semanales y el límite de 45 minutos permitió obtener tablas útiles y ajustadas al objetivo. Sin embargo, los asistentes cometieron fallos de cálculo o coherencia que obligan a revisar siempre el resultado: en el prompt estructurado la suma de la Semana 5, Día 3 llegaba a 49 minutos en lugar de 45, y en el meta-prompt la adaptación a una lesión de rodilla requiere precaución y consulta médica o de fisioterapia previa antes de asumir impactos o una distancia de 10 km en ocho semanas.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
