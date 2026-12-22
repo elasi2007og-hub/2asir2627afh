@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 14. Tu laboratorio de IA local — Grupo 2</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #475569; --accent: #2563eb; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 980px; margin: 0 auto; background: var(--card); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    header { border-bottom: 2px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.85rem; padding: 0.25rem 0.7rem; border-radius: 999px; margin-bottom: 0.6rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.9rem; line-height: 1.25; }
+    .subtitle { color: var(--muted); margin: 0; font-size: 0.98rem; }
+    h2 { margin-top: 2.2rem; margin-bottom: 0.9rem; font-size: 1.35rem; color: #0f172a; border-left: 4px solid var(--accent); padding-left: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; }
+    figure { margin: 0 0 1.25rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+    figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); text-align: center; font-weight: 500; }
+    .single-figure { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Grupo 2 · Fundamentos de Hardware (Optativa)</span>
+      <h1>Práctica 14. Tu laboratorio de IA local</h1>
+      <p class="subtitle">Módulo 14. IA en tu ordenador: LM Studio y Ollama — Anexo visual (LM Studio)</p>
+    </header>
+
+    <section>
+      <h2>1. Consumo de memoria y contexto (Qwen3 4B)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Contexto 4 096</th>
+            <th>Contexto 32 768</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Qwen3 4B Q4_K_M</td>
+            <td>2,62 GB</td>
+            <td>3,84 GB</td>
+          </tr>
+          <tr>
+            <td>Qwen3 4B Q8_0</td>
+            <td>4,37 GB</td>
+            <td>5,59 GB</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid">
+        <figure>
+          <img src="img/p14/p1_img1.png" alt="Qwen3 4B Q4_K_M Contexto 4 096 (2,62 GB)">
+          <figcaption>Qwen3 4B Q4_K_M · Contexto 4 096 (2,62 GB)</figcaption>
+        </figure>
+        <figure>
+          <img src="img/p14/p1_img2.png" alt="Qwen3 4B Q4_K_M Contexto 32 768 (3,84 GB)">
+          <figcaption>Qwen3 4B Q4_K_M · Contexto 32 768 (3,84 GB)</figcaption>
+        </figure>
+        <figure>
+          <img src="img/p14/p1_img3.png" alt="Qwen3 4B Q8_0 Contexto 4 096 (4,37 GB)">
+          <figcaption>Qwen3 4B Q8_0 · Contexto 4 096 (4,37 GB)</figcaption>
+        </figure>
+        <figure>
+          <img src="img/p14/p1_img4.png" alt="Qwen3 4B Q8_0 Contexto 32 768 (5,59 GB)">
+          <figcaption>Qwen3 4B Q8_0 · Contexto 32 768 (5,59 GB)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Consulta sobre documento adjunto (Reglamento del Planetario)</h2>
+      <figure class="single-figure">
+        <img src="img/p14/p2_img5.png" alt="Consulta sobre reglamento-planetario.txt con Qwen3 4B Q4_K_M">
+        <figcaption>Consulta sobre reglamento-planetario.txt con Qwen3 4B Q4_K_M (32.16 tok/sec · 377 tokens · 2.10s)</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>3. Preset guardado (Tutor de estudios)</h2>
+      <figure class="single-figure">
+        <img src="img/p14/p2_img6.jpeg" alt="Preset Tutor de estudios configurado en el panel de parámetros">
+        <figcaption>Preset «Tutor de estudios» configurado en el panel de parámetros</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
